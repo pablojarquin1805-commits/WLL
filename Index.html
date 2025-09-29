@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WLL — We Are All | Moda Inclusiva</title>
+  <meta name="description" content="WLL - Ropa adaptativa, cómoda y accesible. Moda inclusiva para personas con discapacidades físicas y sensibilidad a telas.">
+  <link rel="icon" href="#" />
+  <style>
+    /* --- CSS base: legible, alto contraste, responsive --- */
+    :root{
+      --bg:#ffffff;
+      --card:#f7f7f9;
+      --accent:#0b6efd;
+      --text:#0b1a2b;
+      --muted:#55606a;
+      --radius:12px;
+      --focus: 3px solid #FFD54F;
+      --max-width:1100px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html {font-size:16px}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.45;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    .container{
+      max-width:var(--max-width);
+      margin:1.5rem auto;
+      padding:1rem;
+    }
+
+    /* Skip link (Perceptible & Operable) */
+    .skip-link{
+      position:absolute;
+      left:-999px;
+      top:auto;
+      width:1px;
+      height:1px;
+      overflow:hidden;
+    }
+    .skip-link:focus{
+      left:1rem; top:1rem;
+      width:auto; height:auto;
+      background:#000; color:#fff; padding:.5rem .75rem; z-index:9999;
+      border-radius:6px;
+    }
+
+    header{
+      display:flex;
+      gap:1rem;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:1rem;
+    }
+    .brand{
+      display:flex;
+      gap:.75rem;
+      align-items:center;
+      text-decoration:none;
+      color:var(--text);
+    }
+    .logo{
+      width:56px; height:56px;
+      background:linear-gradient(135deg,var(--accent),#0b9eff);
+      color:white; font-weight:700; font-size:1.1rem;
+      display:grid; place-items:center; border-radius:12px;
+      flex:0 0 56px;
+    }
+    nav ul{display:flex; gap:.5rem; list-style:none; padding:0; margin:0}
+    nav a{
+      display:inline-block; padding:.55rem .7rem; border-radius:8px;
+      text-decoration:none; color:var(--muted);
+      font-weight:600; font-size:.95rem;
+    }
+    nav a:focus, nav a:hover{outline:none; color:var(--accent); text-decoration:underline}
+    .cta{
+      background:var(--accent);
+      color:white; padding:.6rem .9rem; border-radius:10px; text-decoration:none; font-weight:700;
+    }
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:1rem;
+      align-items:center;
+      margin:1rem 0 1.5rem 0;
+    }
+    @media(min-width:880px){
+      .hero{grid-template-columns: 1fr 420px}
+    }
+    .hero-card{
+      background:var(--card);
+      padding:1.25rem; border-radius:var(--radius);
+      box-shadow: 0 6px 18px rgba(12,18,30,0.06);
+    }
+    h1{font-size:1.6rem; margin:.15rem 0}
+    p.lead{color:var(--muted); margin:0.4rem 0 0.8rem 0}
+
+    /* Product grid */
+    .grid{display:grid; gap:1rem;}
+    @media(min-width:640px){ .grid{grid-template-columns:repeat(2,1fr)} }
+    @media(min-width:980px){ .grid{grid-template-columns:repeat(3,1fr)} }
+
+    .card{background:white; padding:1rem; border-radius:12px; border:1px solid #e8eaee}
+    .product-img{
+      width:100%; height:180px; border-radius:8px; object-fit:cover;
+      background:linear-gradient(180deg,#e9eefb,#f6f8ff);
+      display:block;
+    }
+    .product-title{font-weight:700; margin:.5rem 0 .25rem 0}
+    .product-desc{color:var(--muted); font-size:.95rem; margin:0}
+
+    /* Form */
+    form{display:grid; gap:.7rem;}
+    label{font-weight:600; font-size:.95rem}
+    input[type="text"], input[type="email"], textarea, select{
+      padding:.6rem .7rem; border-radius:8px; border:1px solid #cfd7df; font-size:1rem;
+    }
+    textarea{min-height:100px; resize:vertical}
+    .btn{display:inline-block; padding:.6rem .9rem; border-radius:10px; border:0; background:var(--accent); color:white; font-weight:700}
+    .btn:focus{outline:none; box-shadow:var(--focus)}
+    .muted{color:var(--muted); font-size:.95rem}
+
+    /* Footer */
+    footer{margin-top:1.5rem; padding-top:1rem; border-top:1px solid #eef2f5; color:var(--muted); font-size:.95rem; display:flex; justify-content:space-between; align-items:center; gap:1rem}
+    .visually-hidden{position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden}
+
+    /* Focus visible for keyboard users */
+    a:focus, button:focus, input:focus, select:focus, textarea:focus { outline:none; box-shadow:var(--focus) }
+
+    /* small utility */
+    .badge{display:inline-block; padding:.25rem .4rem; border-radius:999px; background:#eef6ff; color:var(--accent); font-weight:700; font-size:.8rem}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <div class="container" role="document">
+    <header role="banner" aria-label="Encabezado del sitio WLL">
+      <a href="#" class="brand" aria-label="Ir a inicio">
+        <div class="logo" aria-hidden="true">WLL</div>
+        <div>
+          <div style="font-weight:800">We Are All</div>
+          <div class="muted" style="font-size:.9rem">Moda inclusiva — Ropa adaptativa</div>
+        </div>
+      </a>
+
+      <nav role="navigation" aria-label="Navegación principal">
+        <ul>
+          <li><a href="#productos">Productos</a></li>
+          <li><a href="#modelo">Modelo</a></li>
+          <li><a href="#accesibilidad">Accesibilidad</a></li>
+          <li><a href="#contacto" class="cta">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1" role="main" aria-labelledby="hero-title">
+      <section class="hero" aria-labelledby="hero-title" aria-describedby="hero-desc">
+        <div class="hero-card" role="region" aria-label="Presentación de la marca">
+          <h1 id="hero-title">Elige tu estilo, elígete a ti mismo</h1>
+          <p id="hero-desc" class="lead">WLL diseña ropa adaptativa, estética y cómoda para personas con discapacidades físicas y para pieles sensibles. Accesibilidad y estilo sin exclusión.</p>
+
+          <p class="muted"><strong>Promesa de valor:</strong> Accesibilidad, comodidad y estilo — prendas pensadas para facilitar la vida diaria.</p>
+
+          <ul class="muted" aria-hidden="false">
+            <li>Etiquetas con instrucciones simples</li>
+            <li>Telas hipoalergénicas y lavables</li>
+            <li>Cierres fáciles y diseños modulares</li>
+          </ul>
+
+          <div style="margin-top:1rem; display:flex; gap:.5rem; flex-wrap:wrap;">
+            <a class="btn" href="#productos">Ver catálogo</a>
+            <a class="badge" href="#modelo">Modelo de negocio</a>
+          </div>
+        </div>
+
+        <aside aria-label="Imagen representativa de moda inclusiva" style="padding:.5rem;">
+          <!-- ALT descriptivo, imagen de ejemplo (placeholder) -->
+          <img class="product-img" src="data:image/svg+xml;utf8,
+            <svg xmlns='http://www.w3.org/2000/svg' width='800' height='540'>
+              <rect width='100%' height='100%' fill='%23f6f8ff'/>
+              <text x='50%' y='50%' font-size='24' fill='%230b1a2b' text-anchor='middle'>Imagen representativa — Ropa adaptativa</text>
+            </svg>"
+            alt="Foto representativa: modelo mostrando ropa adaptativa y accesible, con cierres frontales fáciles y telas suaves."
+            />
+        </aside>
+      </section>
+
+      <!-- Productos -->
+      <section id="productos" aria-labelledby="productos-title" style="margin-top:1rem;">
+        <h2 id="productos-title">Catálogo destacado</h2>
+        <p class="muted">Filtra por tela, talla o facilidad de uso. Todas las imágenes incluyen texto alternativo y descripciones.</p>
+
+        <!-- filtros simples (operable) -->
+        <div style="display:flex; gap:.6rem; margin:.6rem 0; flex-wrap:wrap;">
+          <label for="filter" class="visually-hidden">Filtrar productos</label>
+          <select id="filter" aria-label="Filtrar productos por categoría">
+            <option value="all">Todos</option>
+            <option value="adaptive">Prendas adaptativas</option>
+            <option value="hypo">Hipoalergénico</option>
+            <option value="accessory">Accesorios</option>
+          </select>
+          <input type="text" id="search" placeholder="Buscar (ej. camisa, talla M)" aria-label="Buscar productos">
+          <button id="applyFilter" class="btn">Aplicar</button>
+        </div>
+
+        <div class="grid" id="productGrid" aria-live="polite">
+          <!-- 3 tarjetas de ejemplo (cada imagen tiene alt descriptivo) -->
+          <article class="card" tabindex="0" aria-labelledby="p1-title" role="article">
+            <img class="product-img" src="data:image/svg+xml;utf8,
+              <svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><rect width='100%' height='100%' fill='%23f3f7ff'/><text x='50%' y='50%' font-size='18' text-anchor='middle' fill='%230b1a2b'>Camisa adaptativa — color neutro</text></svg>"
+              alt="Camisa adaptativa color gris, cierre magnético frontal para facilitar colocación. Tela hipoalergénica." />
+            <div>
+              <div id="p1-title" class="product-title">Camisa Adaptativa — Gris</div>
+              <div class="product-desc">Cierre magnético frontal. Tela hipoalergénica. Ideal para movilidad reducida.</div>
+              <div style="margin-top:.5rem; display:flex; gap:.5rem; align-items:center;">
+                <div class="muted">Desde $499</div>
+                <button class="btn" style="margin-left:auto" aria-label="Agregar Camisa Adaptativa al carrito">Agregar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" tabindex="0" aria-labelledby="p2-title" role="article">
+            <img class="product-img" src="data:image/svg+xml;utf8,
+              <svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><rect width='100%' height='100%' fill='%23fff6f0'/><text x='50%' y='50%' font-size='18' text-anchor='middle' fill='%230b1a2b'>Pantalón con aberturas laterales</text></svg>"
+              alt="Pantalón con aberturas laterales y broches ocultos para facilitar su uso sentado. Tejido elástico hipoalergénico." />
+            <div>
+              <div id="p2-title" class="product-title">Pantalón Adaptativo</div>
+              <div class="product-desc">Aberturas laterales y broches. Confort para movilidad reducida.</div>
+              <div style="margin-top:.5rem; display:flex; gap:.5rem; align-items:center;">
+                <div class="muted">Desde $649</div>
+                <button class="btn" style="margin-left:auto" aria-label="Agregar Pantalón Adaptativo al carrito">Agregar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" tabindex="0" aria-labelledby="p3-title" role="article">
+            <img class="product-img" src="data:image/svg+xml;utf8,
+              <svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><rect width='100%' height='100%' fill='%23eefaf3'/><text x='50%' y='50%' font-size='18' text-anchor='middle' fill='%230b1a2b'>Bufanda hipoalergénica</text></svg>"
+              alt="Bufanda hipoalergénica, costuras planas y materiales suaves. Recomendado para piel sensible." />
+            <div>
+              <div id="p3-title" class="product-title">Accesorio Hipoalergénico</div>
+              <div class="product-desc">Protección suave para pieles sensibles. Fácil lavado.</div>
+              <div style="margin-top:.5rem; display:flex; gap:.5rem; align-items:center;">
+                <div class="muted">Desde $199</div>
+                <button class="btn" style="margin-left:auto" aria-label="Agregar Accesorio Hipoalergénico al carrito">Agregar</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Modelo de negocio (inclusivo) -->
+      <section id="modelo" aria-labelledby="modelo-title" style="margin-top:1.25rem;">
+        <h2 id="modelo-title">Modelo de negocio inclusivo</h2>
+
+        <div style="display:grid; gap:.6rem; margin-top:.5rem;">
+          <div class="card" role="region" aria-label="Segmento de clientes">
+            <strong>Segmento principal:</strong> Personas con discapacidad física (amputaciones, movilidad reducida).<br>
+            <strong>Segmento secundario:</strong> Personas con alergias o sensibilidad a telas.<br>
+            <p class="muted">Tallas adaptativas, suscripción con servicio personalizado, venta directa y colaboración con instituciones.</p>
+          </div>
+
+          <div class="card" role="region" aria-label="FODA">
+            <strong>Análisis FODA (resumen):</strong>
+            <ul class="muted">
+              <li>Fortalezas: Propuesta única y nicho poco atendido.</li>
+              <li>Debilidades: Costos de personalización.</li>
+              <li>Oportunidades: Conciencia social sobre inclusión.</li>
+              <li>Amenazas: Entrada de grandes marcas.</li>
+            </ul>
+          </div>
+
+          <div class="card" role="region" aria-label="Escalabilidad">
+            <strong>Escalabilidad:</strong>
+            <ol class="muted">
+              <li>Corto plazo — e-commerce y catálogo digital.</li>
+              <li>Mediano plazo — exportación digital y producción bajo demanda.</li>
+              <li>Largo plazo — franquicias y asociaciones internacionales.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Accesibilidad / POUR -->
+      <section id="accesibilidad" aria-labelledby="acc-title" style="margin-top:1.25rem;">
+        <h2 id="acc-title">Accesibilidad (metodología POUR)</h2>
+        <div class="grid" style="margin-top:.6rem;">
+          <div class="card" role="region" aria-label="Perceptible">
+            <h3>Perceptible</h3>
+            <ul class="muted">
+              <li>Contrastes altos, tipografía legible, control de tamaño del texto.</li>
+              <li>Texto alternativo exhaustivo en imágenes.</li>
+              <li>Subtítulos en videos y transcripciones.</li>
+            </ul>
+          </div>
+
+          <div class="card" role="region" aria-label="Operable">
+            <h3>Operable</h3>
+            <ul class="muted">
+              <li>Navegación completa con teclado y enlaces claros.</li>
+              <li>Botones grandes y objetivos táctiles grandes.</li>
+              <li>Tiempo ajustable para procesos interactivos.</li>
+            </ul>
+          </div>
+
+          <div class="card" role="region" aria-label="Understandable">
+            <h3>Understandable</h3>
+            <ul class="muted">
+              <li>Lenguaje claro y directo en todas las descripciones.</li>
+              <li>Formularios con instrucciones y mensajes de error accesibles.</li>
+            </ul>
+          </div>
+
+          <div class="card" role="region" aria-label="Robust">
+            <h3>Robust</h3>
+            <ul class="muted">
+              <li>HTML5 semántico, ARIA cuando sea necesario y pruebas en lectores de pantalla.</li>
+              <li>Compatibilidad con navegadores modernos y degradado elegante en navegadores antiguos.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contacto -->
+      <section id="contacto" aria-labelledby="contacto-title" style="margin-top:1.25rem;">
+        <h2 id="contacto-title">Contacto y feedback</h2>
+
+        <div class="card" role="region" aria-label="Formulario de contacto">
+          <form id="contactForm" novalidate aria-describedby="form-help">
+            <div id="form-help" class="muted">Tu mensaje nos ayuda a mejorar la inclusión. Todos los campos marcados con * son obligatorios.</div>
+
+            <div>
+              <label for="name">Nombre *</label>
+              <input id="name" name="name" type="text" required aria-required="true" />
+            </div>
+
+            <div>
+              <label for="email">Correo electrónico *</label>
+              <input id="email" name="email" type="email" required aria-required="true" />
+            </div>
+
+            <div>
+              <label for="role">¿Eres?</label>
+              <select id="role" name="role">
+                <option value="client">Cliente</option>
+                <option value="institution">Institución</option>
+                <option value="designer">Diseñador/Proveedor</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="message">Mensaje *</label>
+              <textarea id="message" name="message" required aria-required="true"></textarea>
+            </div>
+
+            <div style="display:flex; gap:.5rem; align-items:center;">
+              <button type="submit" class="btn">Enviar</button>
+              <div id="formStatus" role="status" aria-live="polite" class="muted" style="font-size:.95rem"></div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <footer role="contentinfo" aria-label="Información del pie de página" style="margin-top:1.25rem;">
+      <div class="muted">© <strong>WLL</strong> — Moda Inclusiva. Basado en propuesta: Jarquín Ángel Pablo.</div>
+      <div class="muted">Diseñado con metodología <abbr title="Perceptible, Operable, Understandable, Robust">POUR</abbr>.</div>
+    </footer>
+  </div>
+
+  <script>
+    /* --- JavaScript: accesible y ligero
+       - Filtro simple de productos (solo ejemplo)
+       - Validación básica del formulario con mensajes accesibles
+       - Mejora de foco al enviar (operable & understandable)
+    */
+    (function(){
+      // Productos (simulado). En producción reemplazar por carga dinámica.
+      const products = [
+        {id:'p1', title:'Camisa Adaptativa — Gris', desc:'Cierre magnético frontal', price:499, tag:'adaptive'},
+        {id:'p2', title:'Pantalón Adaptativo', desc:'Aberturas laterales', price:649, tag:'adaptive'},
+        {id:'p3', title:'Accesorio Hipoalergénico', desc:'Bufanda hipoalergénica', price:199, tag:'hypo'}
+      ];
+
+      // Filtro simple: escucha botón
+      document.getElementById('applyFilter').addEventListener('click', function(e){
+        const filter = document.getElementById('filter').value.toLowerCase();
+        const q = document.getElementById('search').value.trim().toLowerCase();
+        const grid = document.getElementById('productGrid');
+
+        // filtra y actualiza (simple, sin borrar el DOM original por simplicidad)
+        const results = products.filter(p => {
+          const matchTag = (filter === 'all') || p.tag === filter;
+          const matchQ = !q || p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+          return matchTag && matchQ;
+        });
+
+        // Reconstruir HTML de grid (simple)
+        grid.innerHTML = '';
+        if(results.length === 0){
+          const no = document.createElement('div');
+          no.className = 'card';
+          no.textContent = 'No se encontraron productos con esa búsqueda.';
+          grid.appendChild(no);
+          return;
+        }
+
+        results.forEach(p => {
+          const art = document.createElement('article');
+          art.className = 'card';
+          art.tabIndex = 0;
+          art.setAttribute('role','article');
+
+          art.innerHTML = `
+            <img class="product-img" src="data:image/svg+xml;utf8,
+              <svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><rect width='100%' height='100%' fill='%23f3f7ff'/><text x='50%' y='50%' font-size='18' text-anchor='middle' fill='%230b1a2b'>${encodeURIComponent(p.title)}</text></svg>"
+              alt="${p.title} — ${p.desc}" />
+            <div>
+              <div class="product-title">${p.title}</div>
+              <div class="product-desc">${p.desc}</div>
+              <div style="margin-top:.5rem; display:flex; gap:.5rem; align-items:center;">
+                <div class="muted">Desde $${p.price}</div>
+                <button class="btn" style="margin-left:auto" aria-label="Agregar ${p.title} al carrito">Agregar</button>
+              </div>
+            </div>`;
+          grid.appendChild(art);
+        });
+      });
+
+      // Form: validación simple y accesible
+      const form = document.getElementById('contactForm');
+      const status = document.getElementById('formStatus');
+
+      form.addEventListener('submit', function(evt){
+        evt.preventDefault();
+        status.textContent = '';
+        const name = form.name.value.trim();
+        const email = form.email.value.trim();
+        const message = form.message.value.trim();
+
+        // validaciones
+        if(!name || !email || !message){
+          status.textContent = 'Por favor completa los campos obligatorios.';
+          status.style.color = '#b71c1c';
+          document.getElementById(!name ? 'name' : !email ? 'email' : 'message').focus();
+          return;
+        }
+        // simple regex para email (no perfecta)
+        const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if(!emailRe.test(email)){
+          status.textContent = 'Introduce un correo electrónico válido.';
+          status.style.color = '#b71c1c';
+          document.getElementById('email').focus();
+          return;
+        }
+
+        // Simular envío
+        status.style.color = '#2e7d32';
+        status.textContent = 'Gracias — tu mensaje ha sido enviado.';
+        form.reset();
+
+        // Llevar foco al estado (accessibility)
+        status.focus && status.focus();
+      });
+
+      // Small enhancement: manage focus outline for mouse users
+      let usingKeyboard = false;
+      window.addEventListener('keydown', function(e){ usingKeyboard = true; document.documentElement.classList.add('using-keyboard'); });
+      window.addEventListener('mousedown', function(){ usingKeyboard = false; document.documentElement.classList.remove('using-keyboard'); });
+
+      // Ensure skip link works in all browsers
+      document.querySelector('.skip-link').addEventListener('click', function(e){
+        const target = document.getElementById('main');
+        target.setAttribute('tabindex','-1');
+        target.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
